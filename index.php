@@ -54,91 +54,369 @@ if ($content !== false) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>کانفیگ‌های V2ray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <style>
         :root {
-            --bg: #020617;
-            --surface: #0f172a;
-            --surface-2: #111827;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --border: #334155;
+            --bg: #050814;
+            --bg-2: #080d1f;
+            --surface: rgba(17, 24, 45, 0.66);
+            --surface-solid: #101830;
+            --surface-2: rgba(255, 255, 255, 0.04);
+            --text: #eef2ff;
+            --muted: #8b96b5;
+            --border: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.26);
             --accent: #22d3ee;
-            --accent-2: #6366f1;
-            --button: #1e293b;
-            --button-text: #e2e8f0;
-            --card-shadow: rgba(0, 0, 0, 0.3);
+            --accent-2: #818cf8;
+            --accent-3: #c084fc;
+            --glow: rgba(34, 211, 238, 0.16);
+            --button: rgba(255, 255, 255, 0.05);
+            --button-text: #dbe4ff;
+            --card-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+            --success: #34d399;
+            --warning: #fbbf24;
         }
 
         body[data-theme="light"] {
-            --bg: #f8fafc;
-            --surface: #ffffff;
-            --surface-2: #f1f5f9;
+            --bg: #eef2fb;
+            --bg-2: #e4eaf7;
+            --surface: rgba(255, 255, 255, 0.78);
+            --surface-solid: #ffffff;
+            --surface-2: rgba(15, 23, 42, 0.04);
             --text: #0f172a;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --accent: #0ea5e9;
+            --muted: #5b6a8a;
+            --border: rgba(15, 23, 42, 0.09);
+            --border-strong: rgba(15, 23, 42, 0.16);
+            --accent: #0284c7;
             --accent-2: #4f46e5;
-            --button: #f8fafc;
-            --button-text: #0f172a;
-            --card-shadow: rgba(15, 23, 42, 0.08);
+            --accent-3: #9333ea;
+            --glow: rgba(79, 70, 229, 0.14);
+            --button: rgba(255, 255, 255, 0.9);
+            --button-text: #1e293b;
+            --card-shadow: 0 20px 45px -20px rgba(30, 41, 59, 0.22);
+            --success: #059669;
+            --warning: #b45309;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             margin: 0;
-            font-family: "Segoe UI", Tahoma, sans-serif;
+            font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
             background: var(--bg);
             color: var(--text);
-            transition: background 0.25s ease, color 0.25s ease;
+            min-height: 100vh;
+            transition: background 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        .bg-scene {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(1100px 520px at 85% -10%, var(--glow), transparent 60%),
+                radial-gradient(900px 480px at 0% 100%, rgba(129, 140, 248, 0.12), transparent 55%),
+                linear-gradient(180deg, var(--bg), var(--bg-2));
+        }
+
+        .orb {
+            position: fixed;
+            z-index: -1;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.5;
+            pointer-events: none;
+            animation: drift 16s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 420px;
+            height: 420px;
+            top: -140px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.35), transparent 70%);
+        }
+
+        .orb-2 {
+            width: 480px;
+            height: 480px;
+            bottom: -180px;
+            right: -140px;
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.28), transparent 70%);
+            animation-delay: -8s;
+        }
+
+        @keyframes drift {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to   { transform: translate3d(60px, 40px, 0) scale(1.15); }
+        }
+
+        body[data-theme="light"] .orb { opacity: 0.35; }
+
+        .grid-lines {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 75%);
         }
 
         .page-shell {
-            max-width: 1100px;
+            max-width: 1180px;
             margin: 0 auto;
-            padding: 24px 16px 40px;
+            padding: 28px 18px 64px;
+        }
+
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid var(--border);
         }
 
         .panel {
-            background: var(--surface);
+            border-radius: 28px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 30px 30px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+            background-size: 300% 100%;
+            animation: shimmer 6s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: -300% 0; }
+        }
+
+        .logo-badge {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(129, 140, 248, 0.18));
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 10px 30px -10px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .logo-badge img {
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .hero-title {
+            font-size: clamp(24px, 4vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.25;
+            margin: 0;
+            background: linear-gradient(120deg, var(--text) 30%, var(--accent) 55%, var(--accent-2) 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .stat-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 18px;
             border: 1px solid var(--border);
-            border-radius: 24px;
-            box-shadow: 0 20px 40px var(--card-shadow);
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: 13px;
         }
 
-        .panel-header {
-            background: color-mix(in srgb, var(--surface) 92%, transparent);
-            backdrop-filter: blur(8px);
+        .stat-chip b {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent);
         }
 
+        /* ---------- Toolbar ---------- */
+        .toolbar {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1 1 260px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 42px 12px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-input::placeholder { color: var(--muted); }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--glow);
+        }
+
+        .filter-chip {
+            padding: 11px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .filter-chip.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 8px 24px -8px var(--glow);
+        }
+
+        /* ---------- Cards ---------- */
         .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            box-shadow: 0 16px 32px var(--card-shadow);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            border-radius: 26px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+            animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, transparent 35%, var(--accent) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
         }
 
         .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 24px 40px var(--card-shadow);
+            transform: translateY(-6px);
+            border-color: var(--border-strong);
+            box-shadow: 0 34px 70px -30px rgba(0, 0, 0, 0.75), 0 0 40px -18px var(--glow);
+        }
+
+        .card:hover::after { opacity: 1; }
+
+        .card.hidden-card { display: none; }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card-index {
+            font-variant-numeric: tabular-nums;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
         }
 
         .meta-box {
+            position: relative;
             background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 12px 14px;
             min-width: 0;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .meta-box:hover {
+            border-color: var(--border-strong);
         }
 
         .meta-label {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 6px;
             font-size: 11px;
             color: var(--muted);
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
+
+        .meta-label i { font-size: 10px; color: var(--accent); }
 
         .meta-value {
             font-weight: 700;
@@ -150,23 +428,29 @@ if ($content !== false) {
             unicode-bidi: plaintext;
         }
 
+        .meta-value.mono {
+            font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+            direction: ltr;
+            unicode-bidi: embed;
+            text-align: right;
+        }
+
+        /* ---------- Buttons ---------- */
         .btn {
             border: none;
-            border-radius: 16px;
-            padding: 12px 14px;
+            border-radius: 14px;
+            padding: 11px 16px;
             font-weight: 600;
+            font-size: 13px;
+            font-family: inherit;
             cursor: pointer;
-            transition: transform 0.2s ease, opacity 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
         }
 
-        .btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            color: white;
-        }
+        .btn:active { transform: scale(0.97); }
 
         .btn-secondary {
             background: var(--button);
@@ -174,175 +458,332 @@ if ($content !== false) {
             border: 1px solid var(--border);
         }
 
-        .btn:disabled {
-            opacity: 0.7;
-            cursor: wait;
+        .btn-secondary:hover {
+            border-color: var(--border-strong);
+            box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+            transform: translateY(-2px);
         }
 
+        .btn-copy:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px -12px var(--glow);
+        }
+
+        .btn:disabled { opacity: 0.7; cursor: wait; }
+
+        /* ---------- Pills ---------- */
         .pill {
             display: inline-flex;
             align-items: center;
-            padding: 6px 10px;
+            gap: 7px;
+            padding: 7px 13px;
             border-radius: 999px;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: 0.5px;
             border: 1px solid transparent;
         }
 
+        .pill::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 10px currentColor;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            50% { opacity: 0.4; }
+        }
+
         .pill-vless {
-            background: rgba(16, 185, 129, 0.14);
-            color: #34d399;
-            border-color: rgba(16, 185, 129, 0.25);
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.28);
         }
 
         .pill-trojan {
-            background: rgba(245, 158, 11, 0.14);
-            color: #fbbf24;
-            border-color: rgba(245, 158, 11, 0.25);
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--warning);
+            border-color: rgba(245, 158, 11, 0.28);
         }
 
-        .code-block {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 14px;
-            font-size: 13px;
-            line-height: 1.7;
-            overflow: auto;
-            white-space: pre-wrap;
-            word-break: break-all;
-            color: var(--text);
+        .pill-other {
+            background: rgba(129, 140, 248, 0.12);
+            color: var(--accent-2);
+            border-color: rgba(129, 140, 248, 0.28);
         }
 
-        .result-box {
-            margin-top: 10px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            font-size: 13px;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            white-space: pre-wrap;
-        }
-
+        /* ---------- Theme toggle ---------- */
         .theme-toggle {
             background: var(--button);
             color: var(--button-text);
             border: 1px solid var(--border);
             border-radius: 999px;
-            padding: 10px 14px;
+            padding: 12px 18px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-weight: 600;
+            gap: 9px;
+            font-weight: 700;
+            font-size: 13px;
+            font-family: inherit;
+            transition: all 0.25s ease;
         }
 
-        .sr-only {
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--glow);
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle i { color: var(--accent); }
+
+        /* ---------- Modal ---------- */
+        #qrModal {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: opacity 0.25s ease;
+        }
+
+        #qrModal.hidden { opacity: 0; pointer-events: none; display: none; }
+
+        .modal-card {
+            background: var(--surface-solid);
+            border: 1px solid var(--border-strong);
+            border-radius: 28px;
+            box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
+            animation: pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes pop {
+            from { opacity: 0; transform: scale(0.92) translateY(14px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .close-x {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .close-x:hover {
+            color: #f87171;
+            border-color: rgba(248, 113, 113, 0.4);
+            background: rgba(248, 113, 113, 0.08);
+        }
+
+        #qrcode img, #qrcode canvas { border-radius: 12px; }
+
+        /* ---------- Toast ---------- */
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--surface-solid);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        #toast.ok i { color: var(--success); }
+        #toast.bad i { color: #f87171; }
+
+        /* ---------- Empty ---------- */
+        .empty-state {
             display: none;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 42px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+            margin: 18px 0;
+        }
+
+        footer.site-footer {
+            margin-top: 48px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 99px;
+            border: 3px solid var(--bg);
+        }
+
+        ::selection {
+            background: rgba(34, 211, 238, 0.3);
         }
     </style>
 </head>
 <body data-theme="dark">
+    <div class="bg-scene"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-lines"></div>
+
     <div class="page-shell">
-        <header class="panel panel-header p-5 md:p-6">
-            <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-slate-900/80 shadow-lg ring-1 ring-white/10">
-                        <img src="v2rayn.png" alt="V2Ray logo" class="h-full w-full object-cover" />
+        <header class="glass panel hero">
+            <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="logo-badge">
+                        <img src="v2rayn.png" alt="V2Ray logo" />
                     </div>
                     <div>
-                        <h1 class="text-2xl font-bold">V2Ray Configs</h1>
-                        <p class="text-sm" style="color: var(--muted);">نمایش IP، پورت و نوع اتصال به‌جای آدرس کامل</p>
+                        <h1 class="hero-title">کانفیگ‌های V2Ray</h1>
+                        <p class="hero-sub">کلکسیون سرورهای آماده — کپی کن، اسکن کن، وصل شو</p>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
+                    <div class="stat-chip">
+                        <b><?= count($configs) ?></b>
+                        <span>کانفیگ فعال</span>
+                    </div>
+
                     <button id="themeToggle" class="theme-toggle" type="button">
                         <i id="themeIcon" class="fa-solid fa-moon"></i>
                         <span id="themeLabel">تم تیره</span>
                     </button>
-
-                    <div class="rounded-2xl border px-4 py-3 text-sm" style="border-color: var(--border); background: var(--surface-2); color: var(--muted);">
-                        <span class="ml-2 font-semibold" style="color: var(--accent);"><?= count($configs) ?></span>
-                        کانفیگ موجود
-                    </div>
                 </div>
             </div>
         </header>
 
         <?php if (isset($error)): ?>
-            <div class="panel mt-6 p-6 text-center" style="border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.1); color: #fda4af;">
+            <div class="glass panel mt-6 p-6 text-center" style="border-color: rgba(239, 68, 68, 0.35); color: #fda4af;">
+                <i class="fa-solid fa-circle-exclamation ml-2"></i>
                 <?= htmlspecialchars($error) ?>
             </div>
         <?php else: ?>
-            <div class="grid gap-6 lg:grid-cols-2 mt-6">
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="searchInput" class="search-input" type="text" placeholder="جستجوی IP، پورت یا پروتکل…" autocomplete="off">
+                </div>
+                <button type="button" class="filter-chip active" data-filter="all">همه</button>
+                <button type="button" class="filter-chip" data-filter="VLESS">VLESS</button>
+                <button type="button" class="filter-chip" data-filter="TROJAN">Trojan</button>
+                <button type="button" class="filter-chip" data-filter="VMESS">VMESS</button>
+            </div>
+
+            <div id="cardGrid" class="grid gap-5 md:grid-cols-2 mt-6">
                 <?php foreach ($configs as $index => $config):
                     $info = parseConfigInfo($config);
                     $isVless = stripos($info['protocol'], 'VLESS') !== false;
-                    $pillClass = $isVless ? 'pill-vless' : 'pill-trojan';
+                    $isTrojan = stripos($info['protocol'], 'TROJAN') !== false;
+                    $pillClass = $isVless ? 'pill-vless' : ($isTrojan ? 'pill-trojan' : 'pill-other');
                 ?>
-                    <article class="card p-5">
+                    <article class="glass card p-5" style="animation-delay: <?= min($index * 40, 600) ?>ms" data-protocol="<?= htmlspecialchars($info['protocol']) ?>" data-search="<?= htmlspecialchars(mb_strtolower($info['host'] . ' ' . $info['port'] . ' ' . $info['protocol'])) ?>">
                         <div class="mb-4 flex items-center justify-between">
                             <span class="pill <?= $pillClass ?>">
                                 <?= htmlspecialchars($info['protocol']) ?>
                             </span>
-                            <span class="text-sm" style="color: var(--muted);">#<?= $index + 1 ?></span>
+                            <span class="card-index">#<?= $index + 1 ?></span>
                         </div>
 
-                        <div class="grid gap-3 md:grid-cols-[1.6fr_0.7fr_1fr] mb-4">
+                        <div class="grid grid-cols-2 md:grid-cols-[1.6fr_0.7fr_1fr] gap-3 mb-4">
                             <div class="meta-box">
-                                <span class="meta-label">IP</span>
-                                <div class="meta-value"><?= htmlspecialchars($info['host_display']) ?></div>
+                                <span class="meta-label"><i class="fa-solid fa-network-wired"></i> IP / هاست</span>
+                                <div class="meta-value mono" title="<?= htmlspecialchars($info['host']) ?>"><?= htmlspecialchars($info['host_display']) ?></div>
                             </div>
                             <div class="meta-box">
-                                <span class="meta-label">پورت</span>
-                                <div class="meta-value"><?= htmlspecialchars($info['port']) ?></div>
+                                <span class="meta-label"><i class="fa-solid fa-door-closed"></i> پورت</span>
+                                <div class="meta-value mono"><?= htmlspecialchars($info['port']) ?></div>
                             </div>
                             <div class="meta-box">
-                                <span class="meta-label">نوع اتصال</span>
+                                <span class="meta-label"><i class="fa-solid fa-shuffle"></i> نوع اتصال</span>
                                 <div class="meta-value"><?= htmlspecialchars($info['protocol']) ?></div>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap justify-center gap-2 action-row">
-                            <button type="button" class="btn btn-secondary copy-btn px-3 py-2 text-sm" data-config="<?= htmlspecialchars($config, ENT_QUOTES) ?>">
+                        <div class="divider"></div>
+
+                        <div class="flex flex-wrap justify-between gap-2 action-row">
+                            <button type="button" class="btn btn-secondary btn-copy copy-btn" data-config="<?= htmlspecialchars($config, ENT_QUOTES) ?>">
                                 <i class="fa-solid fa-copy"></i>
                                 کپی کانفیگ
                             </button>
 
-                            <button type="button" class="btn btn-secondary px-3 py-2 text-sm" onclick="openV2rayNg('<?= htmlspecialchars($config, ENT_QUOTES) ?>')">
+                            <button type="button" class="btn btn-secondary" onclick="openV2rayNg('<?= htmlspecialchars($config, ENT_QUOTES) ?>')">
                                 <i class="fa-solid fa-mobile-screen-button"></i>
                                 V2RayNG
                             </button>
 
-                            <button type="button" class="btn btn-secondary test-btn px-3 py-2 text-sm" data-host="<?= htmlspecialchars($info['host'], ENT_QUOTES) ?>" data-port="<?= htmlspecialchars($info['port'], ENT_QUOTES) ?>">
-                                <i class="fa-solid fa-signal"></i>
-                                تست اتصال
-                            </button>
-
-                            <button type="button" class="btn btn-secondary px-3 py-2 text-sm" onclick="showQR('<?= htmlspecialchars($config, ENT_QUOTES) ?>')">
+                            <button type="button" class="btn btn-secondary" onclick="showQR('<?= htmlspecialchars($config, ENT_QUOTES) ?>')">
                                 <i class="fa-solid fa-qrcode"></i>
                                 QR Code
                             </button>
                         </div>
-
-                        <div class="result-box connectivity-result" style="display:none;"></div>
                     </article>
                 <?php endforeach; ?>
             </div>
+
+            <div id="emptyState" class="empty-state glass panel">
+                <i class="fa-regular fa-face-frown"></i>
+                <p class="font-bold text-lg mb-1" style="color: var(--text);">نتیجه‌ای پیدا نشد</p>
+                <p class="text-sm">عبارت جستجو یا فیلتر را تغییر دهید.</p>
+            </div>
         <?php endif; ?>
+
+        <footer class="site-footer">
+            ساخته‌شده با <span style="color: var(--accent);">♥</span> — کانفیگ‌ها به‌صورت تصادفی نمایش داده می‌شوند
+        </footer>
     </div>
 
-    <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 px-4">
-        <div class="panel p-6 w-full max-w-sm">
+    <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center px-4" style="background: rgba(2, 6, 23, 0.7);">
+        <div class="modal-card p-6 w-full max-w-sm">
             <div class="mb-5 flex items-center justify-between">
-                <h3 class="text-xl font-semibold">QR Code</h3>
-                <button type="button" onclick="closeModal()" class="text-2xl" style="color: var(--muted);">×</button>
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-qrcode" style="color: var(--accent);"></i>
+                    اسکن QR Code
+                </h3>
+                <button type="button" onclick="closeModal()" class="close-x">×</button>
             </div>
-            <div id="qrcode" class="mx-auto flex justify-center rounded-2xl bg-white p-4"></div>
+            <div id="qrcode" class="mx-auto flex justify-center rounded-2xl bg-white p-5"></div>
+            <p class="mt-4 text-center text-xs" style="color: var(--muted);">با V2RayNG یا v2rayTun اسکن کنید</p>
         </div>
     </div>
+
+    <div id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
 
     <script>
         const themeToggle = document.getElementById('themeToggle');
@@ -374,6 +815,20 @@ if ($content !== false) {
 
         initTheme();
 
+        /* ---------- Toast ---------- */
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        let toastTimer;
+
+        function showToast(message, ok = true) {
+            toastMsg.textContent = message;
+            toast.className = ok ? 'show ok' : 'show bad';
+            toast.querySelector('i').className = ok ? 'fa-solid fa-circle-check' : 'fa-solid fa-triangle-exclamation';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        /* ---------- Copy ---------- */
         function copyText(text) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 return navigator.clipboard.writeText(text);
@@ -404,12 +859,14 @@ if ($content !== false) {
                 copyText(config)
                     .then(() => {
                         this.innerHTML = '<i class="fa-solid fa-check"></i> کپی شد';
+                        showToast('کانفیگ کلیپ‌بورد شد');
                         setTimeout(() => {
                             this.innerHTML = original;
                         }, 1800);
                     })
                     .catch(() => {
                         this.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> خطا در کپی';
+                        showToast('خطا در کپی کانفیگ', false);
                         setTimeout(() => {
                             this.innerHTML = original;
                         }, 1800);
@@ -417,52 +874,49 @@ if ($content !== false) {
             });
         });
 
-        document.querySelectorAll('.test-btn').forEach((button) => {
-            button.addEventListener('click', function () {
-                const host = this.dataset.host;
-                const port = this.dataset.port;
-                const resultBox = this.closest('.action-row').nextElementSibling;
-                const original = this.innerHTML;
+        /* ---------- Search & Filter ---------- */
+        const searchInput = document.getElementById('searchInput');
+        const filterChips = document.querySelectorAll('.filter-chip');
+        const cards = document.querySelectorAll('#cardGrid .card');
+        const emptyState = document.getElementById('emptyState');
+        let activeFilter = 'all';
 
-                if (!host || port === '-' || port === '') {
-                    resultBox.style.display = 'block';
-                    resultBox.textContent = '⚠️ برای این کانفیگ IP یا پورت معتبر وجود ندارد.';
-                    return;
-                }
+        function applyFilters() {
+            const q = (searchInput.value || '').trim().toLowerCase();
+            let visible = 0;
 
-                resultBox.style.display = 'block';
-                resultBox.textContent = 'در حال تست اتصال از سمت مرورگر…';
-                this.disabled = true;
-                this.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> در حال تست';
+            cards.forEach((card) => {
+                const matchFilter = activeFilter === 'all' || card.dataset.protocol === activeFilter;
+                const matchSearch = !q || card.dataset.search.includes(q);
+                const show = matchFilter && matchSearch;
+                card.classList.toggle('hidden-card', !show);
+                if (show) visible++;
+            });
 
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 4000);
+            if (emptyState) {
+                emptyState.style.display = visible === 0 ? 'block' : 'none';
+            }
+        }
 
-                fetch(`http://${host}:${port}/`, {
-                    method: 'GET',
-                    mode: 'no-cors',
-                    signal: controller.signal
-                })
-                    .then(() => {
-                        resultBox.textContent = `✅ اتصال از سمت مرورگر به ${host}:${port} برقرار شد.`;
-                    })
-                    .catch(() => {
-                        resultBox.textContent = `⚠️ اتصال از سمت مرورگر به ${host}:${port} برقرار نشد.`;
-                    })
-                    .finally(() => {
-                        clearTimeout(timeoutId);
-                        this.disabled = false;
-                        this.innerHTML = original;
-                    });
+        if (searchInput) searchInput.addEventListener('input', applyFilters);
+
+        filterChips.forEach((chip) => {
+            chip.addEventListener('click', function () {
+                filterChips.forEach((c) => c.classList.remove('active'));
+                this.classList.add('active');
+                activeFilter = this.dataset.filter;
+                applyFilters();
             });
         });
 
+        /* ---------- V2RayNG ---------- */
         function openV2rayNg(config) {
             const encoded = encodeURIComponent(config);
             const url = `v2rayng://install-config?url=${encoded}`;
             window.location.href = url;
         }
 
+        /* ---------- QR ---------- */
         function showQR(config) {
             const modal = document.getElementById('qrModal');
             const container = document.getElementById('qrcode');
@@ -472,7 +926,7 @@ if ($content !== false) {
                 text: config,
                 width: 260,
                 height: 260,
-                colorDark: '#22d3ee',
+                colorDark: '#0f172a',
                 colorLight: '#ffffff'
             });
 
